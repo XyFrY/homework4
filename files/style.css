@@ -1,0 +1,213 @@
+body {
+    background-color: lightgoldenrodyellow;
+}
+
+div {
+    background-color: gainsboro;
+    border: 2px solid goldenrod;
+    padding: 20px;
+    color: darkmagenta;
+    text-align: center;
+}
+
+.primColor {
+    color: darkmagenta;
+}
+
+.subColor {
+    color: palevioletred;
+}
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "navigation"
+        "main"
+        "footer";
+    row-gap: 20px;
+}
+
+.header {
+    grid-area: header;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navigation {
+    grid-area: navigation;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.main {
+    grid-area: main;
+    overflow: hidden;
+    overflow-y: scroll;
+    padding: 20px;
+}
+
+.footer {
+    grid-area: footer;
+    position: relative;
+    height: 300px;
+}
+
+.projects {
+    display: grid;
+    grid-template-areas:
+        "title"
+        "description"
+        "images"
+        "blankTitle"
+        "blankDes"
+        "blankImg";
+    row-gap: 5px;
+}
+
+.title {
+    grid-area: title;
+    color: darkmagenta;
+}
+
+.description {
+    grid-area: description;
+    color: darkmagenta;
+}
+
+.images {
+    grid-area: images;
+    color: darkmagenta;
+}
+
+.blankTitle {
+    grid-area: blankTitle;
+    color: palevioletred;
+}
+
+.blankDes {
+    grid-area: blankDes;
+    color: palevioletred;
+}
+
+.blankImg {
+    grid-area: blankImg;
+}
+
+.blankImg::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.imgTrans {
+    float: left;
+    width: 50%;
+    margin-right: 20%;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.imgTrans:last-child{
+    margin-right: 0;
+}
+
+.imgTrans:hover {
+    transform: scale(2) rotate(360deg);
+}
+
+.sidebar {
+    color: darkmagenta;
+    max-width: 150px;
+    display: flex;
+    align-items: start;
+    padding: 24.75px;
+    justify-content: space-evenly;
+}
+
+.listHeader {
+    display: flex;
+    flex: 2;
+    align-items: center;
+    color: darkmagenta;
+    justify-content: space-evenly;
+    padding: 20px;
+    margin: 20px;
+    flex-direction: row;
+}
+
+.listSub {
+    display: flex;
+    flex: 1;
+    align-items: start;
+    color: palevioletred;
+    justify-content: space-evenly;
+    padding: 20px;
+    margin: 20px;
+    flex-direction: row;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.listSub:hover {
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 20px 10px 35px rgb(212, 196, 14);
+}
+
+.contact {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
+.button {
+    display: inline-block;
+    background-color: darkmagenta;
+    color: palevioletred;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: rgb(54, 0, 54); 
+    box-shadow: 0px 10px 30px rgb(63, 63, 63);
+    transform: scale(1.1);
+}
+
+@media (min-width: 768px) {
+    body {
+        background-color: lightsalmon;
+    }
+
+    .container {
+        grid-template-columns: 200px auto;
+        grid-template-rows: 200px auto;
+        grid-template-areas:
+            "navigation header header"
+            "navigation main main"
+            "navigation footer footer";
+        row-gap: 20px;
+    }
+
+    .projects {
+        grid-template-rows: 100px 100px 100px;
+        grid-template-columns: 100px 500px 100px;
+        grid-template-areas:
+            "title description images"
+            "blankTitle blankDes blankImg"
+            "blankTitle blankDes blankImg";
+        column-gap: 10px;
+        row-gap: 5px;
+    }
+
+    .main {
+        overflow-x: scroll;
+    }
+
+    .imgTrans{
+        width:13cap;
+    }
+}
